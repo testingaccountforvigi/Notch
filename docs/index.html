@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notch QA Framework – Documentation</title>
+<meta name="claude:search" content="Documentation website for a QA automation project testing the Notch student deadline tracker. Covers a Selenium Page Object Model framework with Extent reports, a Cypress test, JMeter load tests, a Jenkins pipeline, a traceability matrix and a defect report. Also known as test automation handbook or QA README.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9F8FD;--surface:#fff;--text:#0F0D2E;--muted:#58567F;--line:#DAD8EE;--accent:#2A2CF0;--hl:#FFE45C;--code:#15133F;--code-t:#E8E6FF;--pass:#0E8F6A;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0B22;--surface:#16143A;--text:#F2F1FF;--muted:#A7A5D0;--line:#2E2B66;--accent:#8E90FF;--code:#07061A;--code-t:#E8E6FF;--pass:#35D6A4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0B22;--surface:#16143A;--text:#F2F1FF;--muted:#A7A5D0;--line:#2E2B66;--accent:#8E90FF;--code:#07061A;--code-t:#E8E6FF;--pass:#35D6A4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:var(--accent)}
+.hero{background:#2A2CF0;color:#fff;padding:56px 24px 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.09) 47px 48px)}
+.hero>div{position:relative;max-width:1060px;margin:0 auto}
+.hero h1{font-size:clamp(40px,7vw,84px);max-width:11em}
+.hero h1 mark{background:#FFE45C;color:#0F0D2E;padding:0 .1em}
+.hero p{max-width:46ch;font-size:18px;margin:18px 0 0;color:rgba(255,255,255,.88)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats span{background:#F9F8FD;color:#0F0D2E;padding:8px 14px;font-weight:700;font-size:14px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;padding:32px 0;font-size:15px}
+nav a{display:block;padding:6px 0 6px 12px;border-left:3px solid var(--line);color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text);border-color:var(--hl)}
+nav a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:24px 0 80px;min-width:0}
+section{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin:26px 0 8px}
+p{max-width:68ch;margin:0 0 14px}
+.muted{color:var(--muted)}
+pre{background:var(--code);color:var(--code-t);padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 18px;border-left:5px solid var(--hl)}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);padding:1px 6px}
+pre code{background:none;border:0;padding:0}
+.scroll{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface);font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--text);color:var(--bg);font-weight:700}
+.sev{font-weight:700;padding:2px 8px;border:2px solid currentColor;white-space:nowrap}
+.crit{color:#D42B4B}.high{color:#C2570C}.med{color:#8A6D00}.low{color:var(--pass)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .crit{color:#FF7A93}:root:not([data-theme="light"]) .high{color:#FFA05C}:root:not([data-theme="light"]) .med{color:#FFE45C}}
+.note{background:var(--surface);border:2px solid var(--text);box-shadow:6px 6px 0 var(--hl);padding:14px 18px;margin:18px 0;max-width:68ch}
+.tree{white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.cards div{background:var(--surface);border:2px solid var(--line);padding:14px 16px}
+.cards b{display:block;font-size:18px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;padding:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}nav a{border:0;padding:4px 0;text-decoration:underline}}
+@media print{nav{display:none}.wrap{display:block}.hero{color:#000;background:#fff}.hero::before{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+  <h1>Test every <mark>notch</mark> of the tracker.</h1>
+  <p>Selenium, Cypress, JMeter, Extent reports and a Jenkins pipeline for the Notch deadline tracker, in one folder.</p>
+  <div class="stats"><span>6 Selenium tests</span><span>1 Cypress test</span><span>3 JMeter scenarios</span><span>9 defects logged</span></div>
+</div></header>
+
+<div class="wrap">
+<nav aria-label="Sections">
+  <a href="#start">Quick start</a><a href="#structure">Project layout</a><a href="#selenium">Selenium</a><a href="#cypress">Cypress</a><a href="#jmeter">JMeter</a><a href="#jenkins">Jenkins</a><a href="#cases">Test cases</a><a href="#rtm">Traceability</a><a href="#defects">Defects</a><a href="#notes">Good to know</a>
+</nav>
+<main>
+
+<section id="start">
+  <h2>Quick start</h2>
+  <p>The site under test is <a href="https://notch-stqa.vercel.app/">notch-stqa.vercel.app</a>. Every tool points at it by default, so nothing needs configuring before the first run.</p>
+  <div class="cards">
+    <div><b>Selenium</b>JDK 17, Maven, Chrome</div>
+    <div><b>Cypress</b>Node 18 or newer</div>
+    <div><b>JMeter</b>Apache JMeter 5.6+</div>
+    <div><b>Jenkins</b>HTML Publisher plugin</div>
+  </div>
+<pre><code>cd selenium-tests &amp;&amp; mvn clean test          # UI tests + Extent report
+cd cypress-tests  &amp;&amp; npm install &amp;&amp; npx cypress run
+cd jmeter-tests   &amp;&amp; jmeter -n -t notch-load-test.jmx -l results.jtl -e -o report</code></pre>
+</section>
+
+<section id="structure">
+  <h2>Project layout</h2>
+<pre class="tree"><code>notch-qa/
+├─ selenium-tests/
+│  ├─ pom.xml  testng.xml
+│  └─ src/test/
+│     ├─ resources/config.properties     URL, browser, headless
+│     └─ java/com/notch/
+│        ├─ pages/    BasePage, RegisterPage, LoginPage, HomePage
+│        ├─ tests/    BaseTest, TestData, NotchTests (6 tests)
+│        └─ utils/    Config, DriverFactory, Log, ScreenshotUtil, TestListener
+├─ cypress-tests/     cypress.config.js, cypress/e2e/add-assignment.cy.js
+├─ jmeter-tests/      notch-load-test.jmx
+├─ docs/              this page, Defect_Report.xlsx, Traceability_Matrix.xlsx
+└─ Jenkinsfile</code></pre>
+</section>
+
+<section id="selenium">
+  <h2>Selenium framework</h2>
+  <p>Each screen of the app is a page class that holds its locators and actions. Tests only call those actions, so a changed id is fixed in one file.</p>
+  <h3>Page Object Model</h3>
+  <p><code>BasePage</code> holds explicit waits and a click that falls back to JavaScript if the sticky bar covers the element. <code>RegisterPage</code>, <code>LoginPage</code> and <code>HomePage</code> extend it. <code>HomePage</code> covers add, edit, delete and logout.</p>
+  <h3>Reports, logs and screenshots</h3>
+  <div class="scroll"><table>
+    <tr><th>Output</th><th>Where</th><th>Produced by</th></tr>
+    <tr><td>Extent report (HTML)</td><td><code>selenium-tests/reports/extent-report.html</code></td><td><code>TestListener</code></td></tr>
+    <tr><td>Screenshots (PNG)</td><td><code>selenium-tests/screenshots/</code></td><td>after every test and at key steps; also embedded in the report</td></tr>
+    <tr><td>Log file</td><td><code>selenium-tests/logs/notch-test.log</code></td><td><code>Log.info()</code>, also copied into the report</td></tr>
+  </table></div>
+  <h3>Run options</h3>
+<pre><code>mvn clean test                                   # visible Chrome
+mvn clean test -Dheadless=true                   # no window (CI)
+mvn clean test -Dbrowser=firefox
+mvn clean test -DbaseUrl=http://localhost:3000/  # local app</code></pre>
+  <p class="muted">TC03 to TC06 depend on TC01 because they log in with the account it creates. Each run uses a fresh email, so reruns never clash.</p>
+</section>
+
+<section id="cypress">
+  <h2>Cypress</h2>
+  <p>One scenario, <code>add-assignment.cy.js</code>: register a new user, add an assignment due tomorrow, and check that it appears with the “Added” toast. Screenshots are saved to <code>cypress/screenshots</code>.</p>
+<pre><code>cd cypress-tests
+npm install
+npx cypress open     # watch it run
+npx cypress run      # headless
+BASE_URL=http://localhost:3000 npx cypress run</code></pre>
+</section>
+
+<section id="jmeter">
+  <h2>JMeter load tests</h2>
+  <div class="scroll"><table>
+    <tr><th>Scenario</th><th>What it does</th><th>Load</th></tr>
+    <tr><td>1 Home page load</td><td><code>GET /</code>, expects 200 and the word “notch”</td><td>20 users, 10 s ramp, 5 loops</td></tr>
+    <tr><td>2 Registration API</td><td><code>POST /api/register</code> with a unique email each time, expects 201</td><td>10 users, 10 s ramp, 2 loops</td></tr>
+    <tr><td>3 Login and assignment flow</td><td>register, login, add, list, delete, each with a status assertion</td><td>10 users, 10 s ramp, 2 loops</td></tr>
+  </table></div>
+<pre><code>cd jmeter-tests
+jmeter -n -t notch-load-test.jmx -l results.jtl -e -o report
+# other host:  -Jhost=localhost -Jport=3000 -Jprotocol=http</code></pre>
+  <p>The HTML dashboard opens at <code>report/index.html</code>. The scenarios run one after another. Keep the numbers low: the database behind the site is probably a free Neo4j tier.</p>
+</section>
+
+<section id="jenkins">
+  <h2>Jenkins pipeline</h2>
+  <p>Create a Pipeline job from SCM that points at this repository. The <code>Jenkinsfile</code> has four stages and each test stage uses <code>catchError</code>, so a failing stage marks the build unstable instead of stopping the rest.</p>
+  <div class="scroll"><table>
+    <tr><th>Stage</th><th>Command</th><th>Published</th></tr>
+    <tr><td>Checkout</td><td><code>checkout scm</code></td><td>-</td></tr>
+    <tr><td>Selenium Tests</td><td><code>mvn clean test -Dheadless=true</code></td><td>Extent Report link, screenshots, logs</td></tr>
+    <tr><td>Cypress Test</td><td><code>npx cypress run</code></td><td>screenshots</td></tr>
+    <tr><td>JMeter Load Tests</td><td><code>jmeter -n -t ... -e -o report</code></td><td>JMeter Report link, .jtl</td></tr>
+  </table></div>
+  <p class="muted">The agent needs JDK 17, Maven, Node 18+, Chrome and JMeter on its PATH. Build parameters <code>BASE_URL</code> and <code>JMETER_HOST</code> change the target without editing code.</p>
+</section>
+
+<section id="cases">
+  <h2>The six test cases</h2>
+  <div class="scroll"><table>
+    <tr><th>ID</th><th>Scenario</th><th>Steps</th><th>Expected result</th></tr>
+    <tr><td>TC01</td><td>User registration</td><td>Open register, fill name, a unique email and password, submit</td><td>Dashboard opens and shows the user’s name</td></tr>
+    <tr><td>TC02</td><td>Login, invalid credentials</td><td>Open login, enter an unknown email and a wrong password</td><td>Error message shown, user stays on login</td></tr>
+    <tr><td>TC03</td><td>Login, valid credentials</td><td>Log in with the TC01 account</td><td>Dashboard opens with the user’s name</td></tr>
+    <tr><td>TC04</td><td>Add assignment</td><td>Log in, type a name, pick “Tomorrow”, press Add</td><td>New row appears in the list</td></tr>
+    <tr><td>TC05</td><td>Update assignment</td><td>Add one, press Edit, change the name and date, Save</td><td>Row shows the new name and year 2031</td></tr>
+    <tr><td>TC06</td><td>Delete assignment</td><td>Add one, press Delete, confirm in the dialog</td><td>Row disappears</td></tr>
+  </table></div>
+</section>
+
+<section id="rtm">
+  <h2>Traceability matrix</h2>
+  <p>Every requirement links to at least one test. The full sheet is <code>docs/Traceability_Matrix.xlsx</code>.</p>
+  <div class="scroll"><table>
+    <tr><th>Req</th><th>Requirement</th><th>Selenium</th><th>Cypress</th><th>JMeter</th></tr>
+    <tr><td>REQ-01</td><td>Create an account</td><td>TC01</td><td>-</td><td>Scenario 2</td></tr>
+    <tr><td>REQ-02</td><td>Reject invalid login</td><td>TC02</td><td>-</td><td>-</td></tr>
+    <tr><td>REQ-03</td><td>Valid login</td><td>TC03</td><td>-</td><td>Scenario 3</td></tr>
+    <tr><td>REQ-04</td><td>Add assignment</td><td>TC04</td><td>add-assignment</td><td>Scenario 3</td></tr>
+    <tr><td>REQ-05</td><td>Update assignment</td><td>TC05</td><td>-</td><td>-</td></tr>
+    <tr><td>REQ-06</td><td>Delete assignment</td><td>TC06</td><td>-</td><td>Scenario 3</td></tr>
+    <tr><td>REQ-07</td><td>Home page under load</td><td>-</td><td>-</td><td>Scenario 1</td></tr>
+  </table></div>
+</section>
+
+<section id="defects">
+  <h2>Defect report</h2>
+  <p>Full detail with reproduction steps is in <code>docs/Defect_Report.xlsx</code>.</p>
+  <div class="note"><b>Source of these findings.</b> They come from reading the app’s code, not from a test run. Confirm each on the live site and update its status.</div>
+  <div class="scroll"><table>
+    <tr><th>ID</th><th>Defect</th><th>Severity</th></tr>
+    <tr><td>DEF-001</td><td>API has no authentication; any user id can read, edit or delete another user’s assignments</td><td><span class="sev crit">Critical</span></td></tr>
+    <tr><td>DEF-002</td><td>Passwords stored and compared as plain text (README says by design)</td><td><span class="sev crit">Critical</span></td></tr>
+    <tr><td>DEF-003</td><td>Demo mode accepts any password at login</td><td><span class="sev high">High</span></td></tr>
+    <tr><td>DEF-004</td><td>Login errors reveal whether an email is registered</td><td><span class="sev med">Medium</span></td></tr>
+    <tr><td>DEF-005</td><td>Server accepts impossible dates and over-long names</td><td><span class="sev med">Medium</span></td></tr>
+    <tr><td>DEF-006</td><td>Server only checks for “@” in an email</td><td><span class="sev low">Low</span></td></tr>
+    <tr><td>DEF-007</td><td>No rate limiting on login</td><td><span class="sev med">Medium</span></td></tr>
+    <tr><td>DEF-008</td><td>Session never expires; logout is browser-only</td><td><span class="sev low">Low</span></td></tr>
+    <tr><td>DEF-009</td><td>Duplicate names and past dates accepted silently</td><td><span class="sev low">Low</span></td></tr>
+  </table></div>
+</section>
+
+<section id="notes">
+  <h2>Good to know</h2>
+  <div class="note"><b>Not yet executed.</b> The scripts were written from the app’s source and could not be run against the live site while building them. Run the suite once, then fix any locator or timing issue the Extent report points to.</div>
+  <p>If the Vercel site has no working backend, the app switches to demo mode (the top bar says “Demo mode”). TC01 to TC06 and the Cypress test work in both modes. JMeter scenarios 2 and 3 call <code>/api/*</code> and need the backend.</p>
+  <p>Test users are created with emails like <code>qa1718000000000@college.edu</code>. They stay in the database, so clean them up from time to time.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
